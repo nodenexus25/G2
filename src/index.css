@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sanjivani-green: #1b4332;
+  --color-sanjivani-accent: #2d6a4f;
+  --color-sanjivani-light: #f8f9fa;
+  --color-dark: #081c15;
+  --font-sans: 'Inter', 'system-ui', 'sans-serif';
+}
+
+:root {
+  --primary: #1b4332;
+  --secondary: #2d6a4f;
+  --accent: #40916c;
+  --light: #f8f9fa;
+  --dark: #081c15;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--light);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-10 py-4 bg-sanjivani-green text-white rounded-full font-black uppercase tracking-widest hover:bg-sanjivani-accent hover:shadow-[0_20px_40px_rgba(27,67,50,0.3)] transition-all duration-500 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-10 py-4 border-2 border-sanjivani-green text-sanjivani-green rounded-full font-black uppercase tracking-widest hover:bg-sanjivani-green hover:text-white transition-all duration-500 active:scale-95;
+  }
+  
+  .section-title {
+    @apply text-5xl md:text-7xl font-black text-sanjivani-green mb-12 tracking-tighter relative inline-block;
+  }
+  
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-sanjivani-accent to-green-400;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
